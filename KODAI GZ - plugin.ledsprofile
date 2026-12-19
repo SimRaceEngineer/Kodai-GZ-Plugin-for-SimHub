@@ -1,0 +1,224 @@
+{
+ "CarChoices": [],
+ "UseStrictJSIsolation": false,
+ "EmbeddedJavascript": null,
+ "GlobalBrightness": 100.0,
+ "GlobalBrightnessPreset": {
+  "CurrentMode": 0,
+  "Brightness": 100.0,
+  "BrightnessSettings": {}
+ },
+ "LedContainers": [
+  {
+   "ContentFormula": {
+    "JSExt": 0,
+    "Interpreter": 1,
+    "Expression": "var s = $prop('GzPlugin.KodaiGZ.Leds');\r\nvar a = (s === null || s === undefined) ? [] : ('' + s).split(',');\r\nvar c = [];\r\nfor (var i = 0; i < 72; i++) {\r\n  var v = a[i];\r\n  c.push((v && v.charAt(0) === '#' && (v.length === 7 || v.length === 9)) ? v : '#00000000');\r\n}\r\nreturn c;"
+   },
+   "LedCount": 72,
+   "StartPosition": 1,
+   "ContainerType": "ScriptedContent",
+   "Description": "PLUGIN KODAI GZ — 72 LEDs (buttons 1-24, rings 25-72)",
+   "IsEnabled": true
+  },
+  {
+   "Brightness": 70,
+   "LedContainers": [
+    {
+     "LedContainers": [
+      {
+       "IdleColor": "Transparent",
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 12,
+       "Color": "Yellow",
+       "BlinkingColor": "Transparent",
+       "BlinkEnabled": true,
+       "BlinkDelay": 250,
+       "StartPosition": 25,
+       "ContainerType": "Flags.YellowFlag"
+      },
+      {
+       "IdleColor": "Transparent",
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 12,
+       "Color": "Yellow",
+       "BlinkingColor": "Transparent",
+       "BlinkEnabled": true,
+       "BlinkDelay": 250,
+       "StartPosition": 61,
+       "ContainerType": "Flags.YellowFlag",
+       "Description": "Generates a static effect when the Yellow flag is ON copy"
+      },
+      {
+       "IdleColor": "Transparent",
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 12,
+       "Color": "58, 0, 255",
+       "BlinkingColor": "Transparent",
+       "BlinkEnabled": true,
+       "BlinkDelay": 250,
+       "StartPosition": 61,
+       "ContainerType": "Flags.BlueFlag"
+      },
+      {
+       "IdleColor": "Transparent",
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 12,
+       "Color": "58, 0, 255",
+       "BlinkingColor": "Transparent",
+       "BlinkEnabled": true,
+       "BlinkDelay": 250,
+       "StartPosition": 25,
+       "ContainerType": "Flags.BlueFlag",
+       "Description": "Generates a static effect when the Blue flag is ON copy"
+      }
+     ],
+     "ContainerType": "Base.Group",
+     "Description": "FLAGS"
+    },
+    {
+     "IdleColor": "Transparent",
+     "IdleBlinkingColor": "Transparent",
+     "EnableIdleBlinking": false,
+     "LedCount": 24,
+     "Color": "Red",
+     "BlinkingColor": "Transparent",
+     "BlinkEnabled": true,
+     "BlinkDelay": 250,
+     "OffDelay": 100,
+     "OnDelay": 200,
+     "StartPosition": 49,
+     "ContainerType": "Status.SpotterCarLeft"
+    },
+    {
+     "IdleColor": "Transparent",
+     "IdleBlinkingColor": "Transparent",
+     "EnableIdleBlinking": false,
+     "LedCount": 24,
+     "Color": "Red",
+     "BlinkingColor": "Transparent",
+     "BlinkEnabled": true,
+     "BlinkDelay": 250,
+     "OffDelay": 100,
+     "OnDelay": 200,
+     "StartPosition": 25,
+     "ContainerType": "Status.SpotterCarRight"
+    },
+    {
+     "TriggerFormula": {
+      "Expression": "if([PitLimiterOn] or [IsInPitLane], 1, 0)"
+     },
+     "LedContainers": [
+      {
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 12,
+       "Color": "White",
+       "BlinkingColor": "115, 115, 115",
+       "BlinkEnabled": true,
+       "ContainerType": "StaticColor",
+       "Description": "Generates a static light effect copy"
+      },
+      {
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 12,
+       "Color": "115, 115, 115",
+       "BlinkingColor": "White",
+       "BlinkEnabled": true,
+       "StartPosition": 13,
+       "ContainerType": "StaticColor",
+       "Description": "Generates a static light effect copy"
+      },
+      {
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 24,
+       "Color": "115, 115, 115",
+       "BlinkingColor": "White",
+       "BlinkEnabled": true,
+       "StartPosition": 49,
+       "ContainerType": "StaticColor",
+       "Description": "Generates a static light effect copy"
+      },
+      {
+       "IdleBlinkingColor": "Transparent",
+       "EnableIdleBlinking": false,
+       "LedCount": 24,
+       "Color": "White",
+       "BlinkingColor": "115, 115, 115",
+       "BlinkEnabled": true,
+       "StartPosition": 25,
+       "ContainerType": "StaticColor",
+       "Description": "Generates a static light effect copy"
+      }
+     ],
+     "ContainerType": "Groups.CustomConditionalGroup",
+     "Description": "PIT LIMITER"
+    }
+   ],
+   "ContainerType": "Groups.BrightnessGroup",
+   "Description": "EFFECTS"
+  }
+ ],
+ "TestLedsGameData": {
+  "CarModel": null,
+  "CarId": null,
+  "CarChoice": {
+   "CarId": null,
+   "CarModel": null,
+   "GameCode": null,
+   "IsSet": false
+  },
+  "GearEx": 0,
+  "FuelMax": 100.0,
+  "RPMSMax": 10000.0,
+  "TurboMax": 3.5,
+  "TurnIndicatorLeftEnabled": false,
+  "TurnIndicatorRightEnabled": false,
+  "SessionBestDeltaEx": 0.0,
+  "AllTimeBestDeltaEx": 0.0,
+  "DRSEnabled": false,
+  "DRSAvailable": false,
+  "MaxRpm": 10000.0,
+  "GameRunning": false,
+  "Brake": 0.0,
+  "GameName": null,
+  "Fuel": 0.0,
+  "RPMPercent": 0.0,
+  "RPMRedlineReached": false,
+  "SpeedKmh": 0.0,
+  "SpeedMph": 0.0,
+  "Turbo": 0.0,
+  "TurboPercent": 0.0,
+  "Gear": "N",
+  "IsInPitLane": false,
+  "PitLimiterOn": false,
+  "AbsEnabled": false,
+  "AbsActive": false,
+  "TCEnabled": false,
+  "TCActive": false,
+  "LowFuelAlert": false,
+  "SpotterCarLeft": false,
+  "SpotterCarRight": false,
+  "BlackFlag": false,
+  "YellowFlag": false,
+  "WhiteFlag": false,
+  "BlueFlag": false,
+  "GreenFlag": false,
+  "CarStartedTime": "0001-01-01T00:00:00",
+  "SessionBestDelta": 0.0,
+  "AllTimeBestDelta": 0.0
+ },
+ "UseProfileBrightness": false,
+ "LastLoaded": "0001-01-01T00:00:00",
+ "Name": "KODAI GZ + plugin",
+ "ProfileId": "9f61b46a-1597-53c1-97b4-f687ec62f44b",
+ "GameCode": null,
+ "CarChoice": null,
+ "Description": "KODAI Racing GZ — LEDs driven by the KODAI GZ SimHub plugin (property GzPlugin.KodaiGZ.Leds), with the KODAI flags / spotter / pit limiter effects on top."
+}
